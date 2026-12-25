@@ -68,6 +68,7 @@
 
 <style lang="scss">
 	$entrance-duration: 1.6s;
+	$reunion-spin-duration: 850ms;
 	$dance-duration: 1.2s;
 	$departure-duration: 2.8s;
 	$burst-duration: 1s;
@@ -147,7 +148,9 @@
 		}
 		span {
 			display: block;
-			animation: dance $dance-duration ease-in-out $entrance-duration infinite alternate;
+			animation:
+				reunion-spin $reunion-spin-duration ease-in-out $entrance-duration both,
+				dance $dance-duration ease-in-out $entrance-duration infinite alternate;
 		}
 	}
 
@@ -188,6 +191,15 @@
 		}
 		to {
 			transform: translate(0, 0);
+		}
+	}
+
+	@keyframes reunion-spin {
+		from {
+			rotate: 0deg;
+		}
+		to {
+			rotate: 360deg;
 		}
 	}
 
